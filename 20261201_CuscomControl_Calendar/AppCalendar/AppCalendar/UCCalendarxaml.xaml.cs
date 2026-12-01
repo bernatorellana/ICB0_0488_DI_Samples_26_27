@@ -10,12 +10,16 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using DependencyPropertyGenerator;
 
 namespace AppCalendar
 {
     /// <summary>
     /// Lógica de interacción para UCCalendarxaml.xaml
     /// </summary>
+    /// 
+
+    [DependencyProperty<DateTime>("Date")]
     public partial class UCCalendarxaml : UserControl
     {
         public UCCalendarxaml()
@@ -43,17 +47,11 @@ namespace AppCalendar
         }
 
 
-
-
-        public DateTime Date
+        // Optional
+        partial void OnDateChanged(DateTime oldValue, DateTime newValue)
         {
-            get { return (DateTime)GetValue(DateProperty); }
-            set { SetValue(DateProperty, value); }
+            cboMonth.SelectedIndex = newValue.Month - 1;
         }
-
-        // Using a DependencyProperty as the backing store for Date.  This enables animation, styling, binding, etc...
-        public static readonly DependencyProperty DateProperty =
-            DependencyProperty.Register(nameof(Date), typeof(DateTime), typeof(UCCalendarxaml), new PropertyMetadata(DateTime.Now));
 
 
     }
