@@ -16,8 +16,20 @@ namespace AppControl_NumercUpDown
     /// <summary>
     /// Lógica de interacción para UCSwitch.xaml
     /// </summary>
+    /// 
+
+    public class SwitchActiveEventArgs : EventArgs
+    {
+        public SwitchActiveEventArgs(bool active)
+        {
+            Active = active;
+        }
+        public bool Active { get; set; }
+    }
+
     public partial class UCSwitch : UserControl
     {
+        public event EventHandler<SwitchActiveEventArgs> OnActiveChanged;
         public UCSwitch()
         {
             InitializeComponent();
@@ -44,13 +56,28 @@ namespace AppControl_NumercUpDown
 
         private void onActiveChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
+
+            Style s;
+            Color colorContorn, colorFons;
             if ((bool)e.NewValue)
             {
                 ellipse.HorizontalAlignment = HorizontalAlignment.Right;
+                s = this.Resources["SwitchOn"] as Style;
             }
             else { 
                 ellipse.HorizontalAlignment = HorizontalAlignment.Left;
+
+                s = this.Resources["SwitchOff"] as Style;
             }
+
+            border.Style = s;
+
+            OnActiveChanged?.Invoke(this, new SwitchActiveEventArgs(this.Active));
+        }
+
+        private void border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            Active = !Active;
         }
     }
 }

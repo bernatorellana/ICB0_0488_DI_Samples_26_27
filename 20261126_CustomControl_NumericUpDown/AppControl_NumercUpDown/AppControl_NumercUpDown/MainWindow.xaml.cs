@@ -20,5 +20,17 @@ namespace AppControl_NumercUpDown
         {
             InitializeComponent();
         }
+
+        private void CheckBox_Checked(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+
+
+        private void lastSwitch_OnActiveChanged(object sender, SwitchActiveEventArgs e)
+        {
+            MessageBox.Show( e.Active? "ON" : "OFF");
+        }
     }
 }

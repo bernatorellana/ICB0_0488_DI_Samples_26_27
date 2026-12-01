@@ -6,13 +6,35 @@
              xmlns:local="clr-namespace:AppControl_NumercUpDown"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+
+        <Style x:Key="SwitchOff" TargetType="Border">
+            <Setter Property="BorderBrush" Value="#FF89899A"></Setter>
+            <Setter Property="Background" Value="#FFB2B2C9"></Setter>
+        </Style>
+        <Style x:Key="SwitchOn" TargetType="Border">
+            <Setter Property="BorderBrush" Value="#FF3A3A6F"></Setter>
+            <Setter Property="Background" >
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF273047"/>
+                        <GradientStop Color="#FF7790D2" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
     <Grid>
         <!-- Color contorn on FF4646C2  off FF89899A-->
         <!-- Color fons on FF5959CB  off FFB2B2C9-->
-        <Border Width="70" Height="36" BorderThickness="3" BorderBrush="#FF89899A"
-                CornerRadius="15" Background="#FFB2B2C9"
+        <Border Width="70" Height="36" BorderThickness="3" 
+                Style="{StaticResource SwitchOff}"
+                  CornerRadius="15"
                 x:Name="border"
+                MouseLeftButtonDown="border_MouseLeftButtonDown"
                 >
+
             <Ellipse Width="30" Height="30" Fill="White"
                       HorizontalAlignment="Left"
                      x:Name="ellipse"

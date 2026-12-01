@@ -15,7 +15,10 @@
 
         <local:UCSwitch Active="True"></local:UCSwitch>
         <local:UCSwitch Active="False"></local:UCSwitch>
-        <local:UCSwitch Active="True"></local:UCSwitch>
+        <local:UCSwitch
+            OnActiveChanged="lastSwitch_OnActiveChanged"
+            x:Name="lastSwitch" Active="True"></local:UCSwitch>
+        <CheckBox IsChecked="{Binding Active,ElementName=lastSwitch}" Checked="CheckBox_Checked" HorizontalAlignment="Center"></CheckBox>
         
         
     </StackPanel>
