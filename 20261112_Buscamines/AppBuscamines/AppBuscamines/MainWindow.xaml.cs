@@ -24,6 +24,9 @@ namespace AppBuscamines
         int[,] tauler;
         Image[,] tapes;
 
+        int[,] marcades; 
+
+
         const int MINA = -1;
 
         
@@ -50,6 +53,7 @@ namespace AppBuscamines
         {
             tauler = new int[MIDA_TAULER, MIDA_TAULER];
             tapes = new Image[MIDA_TAULER, MIDA_TAULER];
+            marcades = new int[MIDA_TAULER, MIDA_TAULER];
 
             for (int c = 0; c < MIDA_TAULER; c++)
             {
@@ -107,7 +111,9 @@ namespace AppBuscamines
                     tapes[f, c] = tapa; // Permet accedir a una tapa concreta a partir de les seves coordenades
 
 
+                    // Programació dels botons del mouse
                     tapa.MouseLeftButtonDown += Tapa_MouseLeftButtonDown;
+                    tapa.MouseRightButtonDown += Tapa_MouseRightButtonDown;
 
                     // The font resource reference includes the base URI reference (application directory level),
                     // and a relative URI reference.
@@ -159,21 +165,54 @@ namespace AppBuscamines
 
          }
 
+        private void Tapa_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            Image tapa = (Image)sender;
+
+            Point p = (Point)tapa.Tag;
+            int f = (int)p.X;
+            int c = (int)p.Y;
+
+            if (tapes[f, c].Visibility != Visibility.Collapsed)
+            {
+                marcades[f, c] = (marcades[f, c] + 1) % 3;
+                String imatge;
+                switch (marcades[f, c])
+                {
+                    case 0: imatge = "button.png";break;
+                    case 1: imatge = "button_flag.png"; break;
+                    case 2: imatge = "button_question.png"; break;
+                    default: imatge = "button.png"; break;
+                }
+
+                tapes[f, c].Source = new BitmapImage(new Uri("pack://application:,,,/AppBuscamines;component/images/"+imatge));
+
+            }
+
+        }
+
         private void Tapa_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             
             Image tapa = (Image)sender;
             
             Point p = (Point) tapa.Tag;
-            //MessageBox.Show("He clicat a la fila " + p.X + " columna " + p.Y);
-            
-            if (tauler[(int)p.X,(int)p.Y]==MINA)
+
+            int f = (int)p.X;
+            int c = (int)p.Y;
+
+            if (marcades[f, c] > 0) return;
+
+            if (tauler[f,c]==MINA)
             {
+                tapes[f, c].Visibility = Visibility.Collapsed;
                 MessageBox.Show("You loose");
-            } else if (tauler[(int)p.X, (int)p.Y] == 0) // Casella buida, he de propagar
+            } 
+            else  
             {
                 propaga((int)p.X, (int)p.Y);
-            }
+            } 
+
         }
 
         private void propaga(int f, int c)
@@ -188,8 +227,28 @@ namespace AppBuscamines
             // Si la cel·la conté un número >0 ja hem acabat
             if (tauler[f, c] > 0) return;
 
-            // Si la cel·la conté un zero, llavors propaguem a totes les seves 
-            // veines
+            accioSobreVeines(f, c, (f_v,c_v) =>
+            {
+                propaga(f_v, c_v);
+            });
+        }
+
+
+
+
+        private void updateComptadorMina(int f, int c)
+        {
+            accioSobreVeines(f, c, (f_v, c_v) =>
+            {
+                if (tauler[f_v, c_v] != MINA) tauler[f_v, c_v]++;
+            });
+        }
+
+
+
+
+        private void accioSobreVeines(int f, int c, Action<int /*f_v*/, int /*c_v*/> accioSobreUnaVeina)
+        {
             int[,] mov = { 
                 // T     D    L      R
                 {-1,0},{1,0},{0,-1},{0,1},
@@ -198,36 +257,13 @@ namespace AppBuscamines
             };
             for (int i = 0; i < 8; i++)
             {
-                int fn = f + mov[i,0];
-                int cn = c + mov[i,1];
-                if(fn>=0 && cn>=0 && fn<MIDA_TAULER && cn<MIDA_TAULER)
-                    propaga(fn, cn);
-            }
-
-
-        }
-
-
-        private void updateComptadorMina(int f, int c)
-        {
-            int[,] mov = { 
-                // T     D    L      R
-                {-1,0},{1,0},{0,-1},{0,1},
-                // TL    TR     BL      BR
-                {-1,-1},{-1,1},{1,-1},{1,1},
-            };
-            for(int i = 0; i < 8; i++)
-            {
                 int f_v = f + mov[i, 0];
                 int c_v = c + mov[i, 1];
-                if(! (f_v < 0 || c_v < 0 || f_v >= MIDA_TAULER || c_v >= MIDA_TAULER) )
+                if (!(f_v < 0 || c_v < 0 || f_v >= MIDA_TAULER || c_v >= MIDA_TAULER))
                 {
-                    if(tauler[f_v, c_v]!=MINA)  tauler[f_v, c_v]++;
+                    accioSobreUnaVeina(f_v, c_v);
                 }
-
-
             }
-
         }
     }
 }

@@ -1,0 +1,34 @@
+﻿<UserControl x:Class="AppControl_NumercUpDown.UCNumericUpDown"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:AppControl_NumercUpDown"
+             mc:Ignorable="d" 
+             d:DesignHeight="50" d:DesignWidth="200"
+             x:Name="uc"
+             >
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="8*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBox x:Name="txtNumber" 
+                 VerticalContentAlignment="Center"
+                 TextChanged="txtNumber_TextChanged"
+                 PreviewKeyDown="txtNumber_PreviewKeyDown"
+                 Grid.Column="0" Grid.ColumnSpan="2" MinWidth="100"></TextBox>
+        <Button Grid.Column="2"
+                x:Name="btnMenys"
+                Click="btnMenys_Click"
+                HorizontalAlignment="Stretch" VerticalAlignment="Center" Padding="5" Margin="5">-</Button>
+        <Button Grid.Column="3"
+                x:Name="btnMes"
+                Click="btnMes_Click"
+                HorizontalAlignment="Stretch" VerticalAlignment="Center" Padding="5" Margin="5"
+                >+</Button>
+    </Grid>
+</UserControl>
