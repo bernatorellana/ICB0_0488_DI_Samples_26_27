@@ -25,9 +25,36 @@
             <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
 
-        <Button Grid.Row="0" Grid.Column="0"  >&lt;</Button>
-        <Button Grid.Row="0" Grid.Column="3">&gt;</Button>
+        <Button Grid.Row="0" Grid.Column="0" x:Name="btnSubtractMonth" Click="btnSubtractMonth_Click">&lt;</Button>
+        <Button Grid.Row="0" Grid.Column="3" x:Name="btnAddMonth" Click="btnAddMonth_Click">&gt;</Button>
         <ComboBox Grid.Column="1" x:Name="cboMonth" VerticalContentAlignment="Center"></ComboBox>
         <ComboBox Grid.Column="2" x:Name="cboYear" VerticalContentAlignment="Center"> </ComboBox>
+        <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4" Background="Azure">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="Bold" HorizontalAlignment="Center">DL</TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="1" FontWeight="Bold" HorizontalAlignment="Center">DM</TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="2" FontWeight="Bold" HorizontalAlignment="Center">DX</TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="3" FontWeight="Bold" HorizontalAlignment="Center">DJ</TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="4" FontWeight="Bold" HorizontalAlignment="Center">DV</TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="5" FontWeight="Bold" HorizontalAlignment="Center">DS</TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="6" FontWeight="Bold"  HorizontalAlignment="Center">DG</TextBlock>
+            
+        </Grid>
     </Grid>
 </UserControl>

@@ -51,8 +51,17 @@ namespace AppCalendar
         partial void OnDateChanged(DateTime oldValue, DateTime newValue)
         {
             cboMonth.SelectedIndex = newValue.Month - 1;
+            cboYear.SelectedItem = newValue.Year;
         }
 
+        private void btnAddMonth_Click(object sender, RoutedEventArgs e)
+        {
+            Date = Date.AddMonths(1);
+        }
 
+        private void btnSubtractMonth_Click(object sender, RoutedEventArgs e)
+        {
+            Date = Date.AddMonths(-1);
+        }
     }
 }
